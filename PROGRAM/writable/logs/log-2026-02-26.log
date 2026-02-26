@@ -1,0 +1,451 @@
+CRITICAL - 2026-02-26 01:09:54 --> CodeIgniter\Database\Exceptions\DatabaseException: You must set the database table to be used with your query.
+[Method: GET, Route: aspirasi/detail/2]
+in SYSTEMPATH\Database\BaseConnection.php on line 944.
+ 1 SYSTEMPATH\Model.php(713): CodeIgniter\Database\BaseConnection->table(null)
+ 2 SYSTEMPATH\Model.php(917): CodeIgniter\Model->builder()
+ 3 APPPATH\Controllers\Aspirasi.php(219): CodeIgniter\Model->__call('getById', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Aspirasi->detail('2')
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\public\\index.php')
+CRITICAL - 2026-02-26 01:14:17 --> Error: Call to undefined method CodeIgniter\Database\MySQLi\Connection::select()
+[Method: GET, Route: aspirasi/detail/2]
+in APPPATH\Models\M_ekskul.php on line 217.
+ 1 APPPATH\Controllers\Aspirasi.php(219): App\Models\M_ekskul->getById('2')
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Aspirasi->detail('2')
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\public\\index.php')
+ERROR - 2026-02-26 01:14:54 --> mysqli_sql_exception: Unknown column 'siswa.id_siswa' in 'on clause' in C:\Users\Lab Komputer\Downloads\laptop-master\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\Users\Lab Komputer\Downloads\laptop-master\system\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `input_a...', 0)
+#1 C:\Users\Lab Komputer\Downloads\laptop-master\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `input_a...')
+#2 C:\Users\Lab Komputer\Downloads\laptop-master\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `input_a...')
+#3 C:\Users\Lab Komputer\Downloads\laptop-master\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `input_a...', Array, false)
+#4 C:\Users\Lab Komputer\Downloads\laptop-master\app\Models\M_ekskul.php(226): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Lab Komputer\Downloads\laptop-master\app\Controllers\Aspirasi.php(219): App\Models\M_ekskul->getById('2')
+#6 C:\Users\Lab Komputer\Downloads\laptop-master\system\CodeIgniter.php(933): App\Controllers\Aspirasi->detail('2')
+#7 C:\Users\Lab Komputer\Downloads\laptop-master\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+#8 C:\Users\Lab Komputer\Downloads\laptop-master\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 C:\Users\Lab Komputer\Downloads\laptop-master\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Lab Komputer\Downloads\laptop-master\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 C:\Users\Lab Komputer\Downloads\laptop-master\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 C:\Users\Lab Komputer\Downloads\laptop-master\system\rewrite.php(44): require_once('C:\\Users\\Lab Ko...')
+#13 {main}
+CRITICAL - 2026-02-26 01:14:54 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'siswa.id_siswa' in 'on clause'
+[Method: GET, Route: aspirasi/detail/2]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `input_aspirasi`.*, `kategori`.`nama_kategori`, `siswa`.`nis`
+FROM `input_aspirasi`
+LEFT JOIN `kategori` ON `kategori`.`id_kategori` = `input_aspirasi`.`id_kategori`
+LEFT JOIN `siswa` ON `siswa`.`id_siswa` = `input_aspirasi`.`id_siswa`
+WHERE `input_aspirasi`.`id_pelaporan` = :input_aspirasi.id_pelaporan:', [...], false)
+ 2 APPPATH\Models\M_ekskul.php(226): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\Aspirasi.php(219): App\Models\M_ekskul->getById('2')
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Aspirasi->detail('2')
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\public\\index.php')
+CRITICAL - 2026-02-26 01:14:54 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'siswa.id_siswa' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `input_aspirasi`.*, `kategori`.`nama_kategori`, `siswa`.`nis`
+FROM `input_aspirasi`
+LEFT JOIN `kategori` ON `kategori`.`id_kategori` = `input_aspirasi`.`id_kategori`
+LEFT JOIN `siswa` ON `siswa`.`id_siswa` = `input_aspirasi`.`id_siswa`
+WHERE `input_aspirasi`.`id_pelaporan` = \'2\'')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `input_aspirasi`.*, `kategori`.`nama_kategori`, `siswa`.`nis`
+FROM `input_aspirasi`
+LEFT JOIN `kategori` ON `kategori`.`id_kategori` = `input_aspirasi`.`id_kategori`
+LEFT JOIN `siswa` ON `siswa`.`id_siswa` = `input_aspirasi`.`id_siswa`
+WHERE `input_aspirasi`.`id_pelaporan` = \'2\'')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `input_aspirasi`.*, `kategori`.`nama_kategori`, `siswa`.`nis`
+FROM `input_aspirasi`
+LEFT JOIN `kategori` ON `kategori`.`id_kategori` = `input_aspirasi`.`id_kategori`
+LEFT JOIN `siswa` ON `siswa`.`id_siswa` = `input_aspirasi`.`id_siswa`
+WHERE `input_aspirasi`.`id_pelaporan` = :input_aspirasi.id_pelaporan:', [...], false)
+ 4 APPPATH\Models\M_ekskul.php(226): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\Aspirasi.php(219): App\Models\M_ekskul->getById('2')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Aspirasi->detail('2')
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\public\\index.php')
+CRITICAL - 2026-02-26 01:14:54 --> [Caused by] mysqli_sql_exception: Unknown column 'siswa.id_siswa' in 'on clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `input_aspirasi`.*, `kategori`.`nama_kategori`, `siswa`.`nis`
+FROM `input_aspirasi`
+LEFT JOIN `kategori` ON `kategori`.`id_kategori` = `input_aspirasi`.`id_kategori`
+LEFT JOIN `siswa` ON `siswa`.`id_siswa` = `input_aspirasi`.`id_siswa`
+WHERE `input_aspirasi`.`id_pelaporan` = \'2\'', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `input_aspirasi`.*, `kategori`.`nama_kategori`, `siswa`.`nis`
+FROM `input_aspirasi`
+LEFT JOIN `kategori` ON `kategori`.`id_kategori` = `input_aspirasi`.`id_kategori`
+LEFT JOIN `siswa` ON `siswa`.`id_siswa` = `input_aspirasi`.`id_siswa`
+WHERE `input_aspirasi`.`id_pelaporan` = \'2\'')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `input_aspirasi`.*, `kategori`.`nama_kategori`, `siswa`.`nis`
+FROM `input_aspirasi`
+LEFT JOIN `kategori` ON `kategori`.`id_kategori` = `input_aspirasi`.`id_kategori`
+LEFT JOIN `siswa` ON `siswa`.`id_siswa` = `input_aspirasi`.`id_siswa`
+WHERE `input_aspirasi`.`id_pelaporan` = \'2\'')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `input_aspirasi`.*, `kategori`.`nama_kategori`, `siswa`.`nis`
+FROM `input_aspirasi`
+LEFT JOIN `kategori` ON `kategori`.`id_kategori` = `input_aspirasi`.`id_kategori`
+LEFT JOIN `siswa` ON `siswa`.`id_siswa` = `input_aspirasi`.`id_siswa`
+WHERE `input_aspirasi`.`id_pelaporan` = :input_aspirasi.id_pelaporan:', [...], false)
+ 5 APPPATH\Models\M_ekskul.php(226): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Aspirasi.php(219): App\Models\M_ekskul->getById('2')
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Aspirasi->detail('2')
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\public\\index.php')
+CRITICAL - 2026-02-26 01:15:04 --> Error: Call to undefined method CodeIgniter\Database\MySQLi\Connection::select()
+[Method: GET, Route: aspirasi/detail/2]
+in APPPATH\Controllers\Aspirasi.php on line 223.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Aspirasi->detail('2')
+ 2 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+ 3 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\public\\index.php')
+ERROR - 2026-02-26 01:15:58 --> mysqli_sql_exception: Table 'aspirasii.users' doesn't exist in C:\Users\Lab Komputer\Downloads\laptop-master\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\Users\Lab Komputer\Downloads\laptop-master\system\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `aspiras...', 0)
+#1 C:\Users\Lab Komputer\Downloads\laptop-master\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `aspiras...')
+#2 C:\Users\Lab Komputer\Downloads\laptop-master\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `aspiras...')
+#3 C:\Users\Lab Komputer\Downloads\laptop-master\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `aspiras...', Array, false)
+#4 C:\Users\Lab Komputer\Downloads\laptop-master\app\Controllers\Aspirasi.php(228): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Lab Komputer\Downloads\laptop-master\system\CodeIgniter.php(933): App\Controllers\Aspirasi->detail('2')
+#6 C:\Users\Lab Komputer\Downloads\laptop-master\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+#7 C:\Users\Lab Komputer\Downloads\laptop-master\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\Users\Lab Komputer\Downloads\laptop-master\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#9 C:\Users\Lab Komputer\Downloads\laptop-master\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#10 C:\Users\Lab Komputer\Downloads\laptop-master\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#11 C:\Users\Lab Komputer\Downloads\laptop-master\system\rewrite.php(44): require_once('C:\\Users\\Lab Ko...')
+#12 {main}
+CRITICAL - 2026-02-26 01:15:58 --> CodeIgniter\Database\Exceptions\DatabaseException: Table 'aspirasii.users' doesn't exist
+[Method: GET, Route: aspirasi/detail/2]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `aspirasi`.*, `users`.`nama`
+FROM `aspirasi`
+LEFT JOIN `users` ON `users`.`id_user` = `aspirasi`.`created_by`
+WHERE `aspirasi`.`id_pelaporan` = :aspirasi.id_pelaporan:
+ORDER BY `created_at` ASC', [...], false)
+ 2 APPPATH\Controllers\Aspirasi.php(228): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Aspirasi->detail('2')
+ 4 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+ 5 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 9 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\public\\index.php')
+CRITICAL - 2026-02-26 01:15:58 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Table 'aspirasii.users' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `aspirasi`.*, `users`.`nama`
+FROM `aspirasi`
+LEFT JOIN `users` ON `users`.`id_user` = `aspirasi`.`created_by`
+WHERE `aspirasi`.`id_pelaporan` = \'2\'
+ORDER BY `created_at` ASC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `aspirasi`.*, `users`.`nama`
+FROM `aspirasi`
+LEFT JOIN `users` ON `users`.`id_user` = `aspirasi`.`created_by`
+WHERE `aspirasi`.`id_pelaporan` = \'2\'
+ORDER BY `created_at` ASC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `aspirasi`.*, `users`.`nama`
+FROM `aspirasi`
+LEFT JOIN `users` ON `users`.`id_user` = `aspirasi`.`created_by`
+WHERE `aspirasi`.`id_pelaporan` = :aspirasi.id_pelaporan:
+ORDER BY `created_at` ASC', [...], false)
+ 4 APPPATH\Controllers\Aspirasi.php(228): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Aspirasi->detail('2')
+ 6 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+ 7 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\public\\index.php')
+CRITICAL - 2026-02-26 01:15:58 --> [Caused by] mysqli_sql_exception: Table 'aspirasii.users' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `aspirasi`.*, `users`.`nama`
+FROM `aspirasi`
+LEFT JOIN `users` ON `users`.`id_user` = `aspirasi`.`created_by`
+WHERE `aspirasi`.`id_pelaporan` = \'2\'
+ORDER BY `created_at` ASC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `aspirasi`.*, `users`.`nama`
+FROM `aspirasi`
+LEFT JOIN `users` ON `users`.`id_user` = `aspirasi`.`created_by`
+WHERE `aspirasi`.`id_pelaporan` = \'2\'
+ORDER BY `created_at` ASC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `aspirasi`.*, `users`.`nama`
+FROM `aspirasi`
+LEFT JOIN `users` ON `users`.`id_user` = `aspirasi`.`created_by`
+WHERE `aspirasi`.`id_pelaporan` = \'2\'
+ORDER BY `created_at` ASC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `aspirasi`.*, `users`.`nama`
+FROM `aspirasi`
+LEFT JOIN `users` ON `users`.`id_user` = `aspirasi`.`created_by`
+WHERE `aspirasi`.`id_pelaporan` = :aspirasi.id_pelaporan:
+ORDER BY `created_at` ASC', [...], false)
+ 5 APPPATH\Controllers\Aspirasi.php(228): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Aspirasi->detail('2')
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\public\\index.php')
+CRITICAL - 2026-02-26 01:16:27 --> ErrorException: Undefined property: stdClass::$status
+[Method: GET, Route: aspirasi/detail/2]
+in APPPATH\Views\aspirasi\detail.php on line 7.
+ 1 APPPATH\Views\aspirasi\detail.php(7): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined property: stdClass::$status', 'C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\app\\Views\\aspirasi\\detail.php', 7)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\app\\Views\\aspirasi\\detail.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1199): CodeIgniter\View\View->render('aspirasi/detail', [], true)
+ 5 APPPATH\Controllers\Aspirasi.php(231): view('aspirasi/detail', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Aspirasi->detail('2')
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\public\\index.php')
+ERROR - 2026-02-26 01:23:50 --> mysqli_sql_exception: Column 'status' cannot be null in C:\Users\Lab Komputer\Downloads\laptop-master\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\Users\Lab Komputer\Downloads\laptop-master\system\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `as...', 0)
+#1 C:\Users\Lab Komputer\Downloads\laptop-master\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `as...')
+#2 C:\Users\Lab Komputer\Downloads\laptop-master\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `as...')
+#3 C:\Users\Lab Komputer\Downloads\laptop-master\system\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `as...', Array, false)
+#4 C:\Users\Lab Komputer\Downloads\laptop-master\app\Controllers\Aspirasi.php(254): CodeIgniter\Database\BaseBuilder->insert(Array)
+#5 C:\Users\Lab Komputer\Downloads\laptop-master\system\CodeIgniter.php(933): App\Controllers\Aspirasi->update_status()
+#6 C:\Users\Lab Komputer\Downloads\laptop-master\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+#7 C:\Users\Lab Komputer\Downloads\laptop-master\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 C:\Users\Lab Komputer\Downloads\laptop-master\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#9 C:\Users\Lab Komputer\Downloads\laptop-master\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#10 C:\Users\Lab Komputer\Downloads\laptop-master\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#11 C:\Users\Lab Komputer\Downloads\laptop-master\system\rewrite.php(44): require_once('C:\\Users\\Lab Ko...')
+#12 {main}
+CRITICAL - 2026-02-26 01:23:50 --> CodeIgniter\Database\Exceptions\DatabaseException: Column 'status' cannot be null
+[Method: POST, Route: aspirasi/update_status]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `aspirasi` (`id_pelaporan`, `status`, `feedback`, `created_by`, `created_at`) VALUES (:id_pelaporan:, :status:, :feedback:, :created_by:, :created_at:)', [...], false)
+ 2 APPPATH\Controllers\Aspirasi.php(254): CodeIgniter\Database\BaseBuilder->insert([...])
+ 3 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Aspirasi->update_status()
+ 4 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+ 5 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 9 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\public\\index.php')
+CRITICAL - 2026-02-26 01:23:50 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Column 'status' cannot be null
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `aspirasi` (`id_pelaporan`, `status`, `feedback`, `created_by`, `created_at`) VALUES (\'2\', NULL, \'Masih nunggu\', \'mey\', \'2026-02-26 01:23:50\')')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `aspirasi` (`id_pelaporan`, `status`, `feedback`, `created_by`, `created_at`) VALUES (\'2\', NULL, \'Masih nunggu\', \'mey\', \'2026-02-26 01:23:50\')')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `aspirasi` (`id_pelaporan`, `status`, `feedback`, `created_by`, `created_at`) VALUES (:id_pelaporan:, :status:, :feedback:, :created_by:, :created_at:)', [...], false)
+ 4 APPPATH\Controllers\Aspirasi.php(254): CodeIgniter\Database\BaseBuilder->insert([...])
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Aspirasi->update_status()
+ 6 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+ 7 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\public\\index.php')
+CRITICAL - 2026-02-26 01:23:50 --> [Caused by] mysqli_sql_exception: Column 'status' cannot be null
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('INSERT INTO `aspirasi` (`id_pelaporan`, `status`, `feedback`, `created_by`, `created_at`) VALUES (\'2\', NULL, \'Masih nunggu\', \'mey\', \'2026-02-26 01:23:50\')', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('INSERT INTO `aspirasi` (`id_pelaporan`, `status`, `feedback`, `created_by`, `created_at`) VALUES (\'2\', NULL, \'Masih nunggu\', \'mey\', \'2026-02-26 01:23:50\')')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO `aspirasi` (`id_pelaporan`, `status`, `feedback`, `created_by`, `created_at`) VALUES (\'2\', NULL, \'Masih nunggu\', \'mey\', \'2026-02-26 01:23:50\')')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO `aspirasi` (`id_pelaporan`, `status`, `feedback`, `created_by`, `created_at`) VALUES (:id_pelaporan:, :status:, :feedback:, :created_by:, :created_at:)', [...], false)
+ 5 APPPATH\Controllers\Aspirasi.php(254): CodeIgniter\Database\BaseBuilder->insert([...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Aspirasi->update_status()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\public\\index.php')
+CRITICAL - 2026-02-26 08:33:35 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "aspirasi/detail2.php"
+[Method: GET, Route: datapengaduan/detail/2]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(214): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('aspirasi/detail2.php')
+ 2 SYSTEMPATH\Common.php(1199): CodeIgniter\View\View->render('aspirasi/detail2', [], true)
+ 3 APPPATH\Controllers\Aspirasi.php(248): view('aspirasi/detail2', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Aspirasi->detail2('2')
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\public\\index.php')
+CRITICAL - 2026-02-26 08:33:49 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "aspirasi/pengaduandetail.php"
+[Method: GET, Route: datapengaduan/detail/2]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(214): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('aspirasi/pengaduandetail.php')
+ 2 SYSTEMPATH\Common.php(1199): CodeIgniter\View\View->render('aspirasi/pengaduandetail', [], true)
+ 3 APPPATH\Controllers\Aspirasi.php(248): view('aspirasi/pengaduandetail', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Aspirasi->detail2('2')
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\public\\index.php')
+CRITICAL - 2026-02-26 08:41:45 --> ErrorException: Undefined variable $kategori
+[Method: GET, Route: aspirasi]
+in APPPATH\Views\aspirasi\aspirasi.php on line 45.
+ 1 APPPATH\Views\aspirasi\aspirasi.php(45): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $kategori', 'C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\app\\Views\\aspirasi\\aspirasi.php', 45)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\app\\Views\\aspirasi\\aspirasi.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1199): CodeIgniter\View\View->render('/aspirasi/aspirasi', [], true)
+ 5 APPPATH\Controllers\Aspirasi.php(41): view('/aspirasi/aspirasi', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Aspirasi->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\public\\index.php')
+CRITICAL - 2026-02-26 08:42:25 --> ErrorException: Attempt to read property "id_kategori" on array
+[Method: GET, Route: aspirasi]
+in APPPATH\Views\aspirasi\aspirasi.php on line 46.
+ 1 APPPATH\Views\aspirasi\aspirasi.php(46): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Attempt to read property "id_kategori" on array', 'C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\app\\Views\\aspirasi\\aspirasi.php', 46)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\app\\Views\\aspirasi\\aspirasi.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1199): CodeIgniter\View\View->render('/aspirasi/aspirasi', [], true)
+ 5 APPPATH\Controllers\Aspirasi.php(42): view('/aspirasi/aspirasi', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Aspirasi->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\public\\index.php')
+ERROR - 2026-02-26 11:25:05 --> mysqli_sql_exception: Unknown column 'desc' in 'order clause' in C:\Users\Lab Komputer\Downloads\laptop-master\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\Users\Lab Komputer\Downloads\laptop-master\system\Database\MySQLi\Connection.php(327): mysqli->query('SELECT *\nFROM `...', 0)
+#1 C:\Users\Lab Komputer\Downloads\laptop-master\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *\nFROM `...')
+#2 C:\Users\Lab Komputer\Downloads\laptop-master\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM `...')
+#3 C:\Users\Lab Komputer\Downloads\laptop-master\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 C:\Users\Lab Komputer\Downloads\laptop-master\app\Models\M_Pengaduan.php(90): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\Lab Komputer\Downloads\laptop-master\app\Controllers\Aspirasi.php(200): App\Models\M_Pengaduan->aspirasibynis('23161008')
+#6 C:\Users\Lab Komputer\Downloads\laptop-master\system\CodeIgniter.php(933): App\Controllers\Aspirasi->data('23161008')
+#7 C:\Users\Lab Komputer\Downloads\laptop-master\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+#8 C:\Users\Lab Komputer\Downloads\laptop-master\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 C:\Users\Lab Komputer\Downloads\laptop-master\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#10 C:\Users\Lab Komputer\Downloads\laptop-master\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 C:\Users\Lab Komputer\Downloads\laptop-master\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 C:\Users\Lab Komputer\Downloads\laptop-master\system\rewrite.php(44): require_once('C:\\Users\\Lab Ko...')
+#13 {main}
+CRITICAL - 2026-02-26 11:25:05 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'desc' in 'order clause'
+[Method: GET, Route: datapengaduan/23161008]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `input_aspirasi`
+JOIN `kategori` ON `input_aspirasi`.`id_kategori`=`kategori`.`id_kategori`
+WHERE `input_aspirasi`.`nis` = :input_aspirasi.nis:
+ORDER BY `desc`', [...], false)
+ 2 APPPATH\Models\M_Pengaduan.php(90): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH\Controllers\Aspirasi.php(200): App\Models\M_Pengaduan->aspirasibynis('23161008')
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Aspirasi->data('23161008')
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\public\\index.php')
+CRITICAL - 2026-02-26 11:25:05 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'desc' in 'order clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `input_aspirasi`
+JOIN `kategori` ON `input_aspirasi`.`id_kategori`=`kategori`.`id_kategori`
+WHERE `input_aspirasi`.`nis` = \'23161008\'
+ORDER BY `desc`')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `input_aspirasi`
+JOIN `kategori` ON `input_aspirasi`.`id_kategori`=`kategori`.`id_kategori`
+WHERE `input_aspirasi`.`nis` = \'23161008\'
+ORDER BY `desc`')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `input_aspirasi`
+JOIN `kategori` ON `input_aspirasi`.`id_kategori`=`kategori`.`id_kategori`
+WHERE `input_aspirasi`.`nis` = :input_aspirasi.nis:
+ORDER BY `desc`', [...], false)
+ 4 APPPATH\Models\M_Pengaduan.php(90): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH\Controllers\Aspirasi.php(200): App\Models\M_Pengaduan->aspirasibynis('23161008')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Aspirasi->data('23161008')
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\public\\index.php')
+CRITICAL - 2026-02-26 11:25:05 --> [Caused by] mysqli_sql_exception: Unknown column 'desc' in 'order clause'
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('SELECT *
+FROM `input_aspirasi`
+JOIN `kategori` ON `input_aspirasi`.`id_kategori`=`kategori`.`id_kategori`
+WHERE `input_aspirasi`.`nis` = \'23161008\'
+ORDER BY `desc`', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `input_aspirasi`
+JOIN `kategori` ON `input_aspirasi`.`id_kategori`=`kategori`.`id_kategori`
+WHERE `input_aspirasi`.`nis` = \'23161008\'
+ORDER BY `desc`')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `input_aspirasi`
+JOIN `kategori` ON `input_aspirasi`.`id_kategori`=`kategori`.`id_kategori`
+WHERE `input_aspirasi`.`nis` = \'23161008\'
+ORDER BY `desc`')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `input_aspirasi`
+JOIN `kategori` ON `input_aspirasi`.`id_kategori`=`kategori`.`id_kategori`
+WHERE `input_aspirasi`.`nis` = :input_aspirasi.nis:
+ORDER BY `desc`', [...], false)
+ 5 APPPATH\Models\M_Pengaduan.php(90): CodeIgniter\Database\BaseBuilder->get()
+ 6 APPPATH\Controllers\Aspirasi.php(200): App\Models\M_Pengaduan->aspirasibynis('23161008')
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Aspirasi->data('23161008')
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\public\\index.php')
+CRITICAL - 2026-02-26 11:25:29 --> ArgumentCountError: Too few arguments to function App\Models\M_Pengaduan::aspirasibynis(), 1 passed in C:\Users\Lab Komputer\Downloads\laptop-master\app\Controllers\Aspirasi.php on line 200 and exactly 2 expected
+[Method: GET, Route: datapengaduan/23161008]
+in APPPATH\Models\M_Pengaduan.php on line 84.
+ 1 APPPATH\Controllers\Aspirasi.php(200): App\Models\M_Pengaduan->aspirasibynis('23161008')
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Aspirasi->data('23161008')
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\public\\index.php')
+CRITICAL - 2026-02-26 11:45:35 --> ErrorException: Undefined variable $value
+[Method: GET, Route: datapengaduan/123456]
+in APPPATH\Views\datapengaduan.php on line 69.
+ 1 APPPATH\Views\datapengaduan.php(69): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $value', 'C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\app\\Views\\datapengaduan.php', 69)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\app\\Views\\datapengaduan.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1199): CodeIgniter\View\View->render('datapengaduan', [], true)
+ 5 APPPATH\Controllers\Aspirasi.php(208): view('datapengaduan', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Aspirasi->data('123456')
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Aspirasi))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\Lab Komputer\\Downloads\\laptop-master\\public\\index.php')
